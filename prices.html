@@ -60,13 +60,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   var DEF = {
     iphone: [['i_scr_og','จอแท้'],['i_scr_oca','จอแท้ OCA'],['i_scr_hq','จอเทียบแท้'],['i_scr','จอเทียบ'],['i_bat_og','แบตแท้'],['i_bat_hq','แบตเทียบแท้'],['i_bat','แบตเทียบ'],['i_back','ฝาหลัง'],['i_body_hq','บอดี้เทียบ'],['i_body_og','บอดี้แท้'],['i_board','ซ่อมบอร์ด'],['i_port','แพรชาร์จ'],['i_cam','กล้องหลัง'],['i_fcam','กล้องหน้า']],
     ipad: [['p_full','จอชุด'],['p_lcd','จอใน'],['p_touch','ทัชสกรีนแท้'],['p_bl','เปลี่ยนแบล็คไลท์'],['p_glass','ลอกกระจก'],['p_bat','แบต'],['p_board','ซ่อมบอร์ด'],['p_body','บอดี้'],['p_bend','ดัดบอดี้'],['p_port','แพรชาร์จ']],
+    airpods: [['ap_bat','เปลี่ยนแบตหูฟัง'],['ap_case_bat','เปลี่ยนแบตเคส'],['ap_case','เปลี่ยนเคสชาร์จ'],['ap_bud','เปลี่ยนหูฟังข้าง'],['ap_clean','ล้างทำความสะอาด'],['ap_board','ซ่อมบอร์ด']],
     android: [['a_scr','จอ'],['a_scr_og','จอแท้'],['a_bat','แบต'],['a_port','ก้นชาร์จ'],['a_body','บอดี้']]
   };
-  var MIG = { iphone: { screen:'i_scr', battery:'i_bat', port:'i_port', camera:'i_cam', back:'i_back', body:'i_body_hq' }, ipad: { screen:'p_full', battery:'p_bat', port:'p_port', body:'p_body' }, android: { screen:'a_scr', battery:'a_bat', body:'a_body' } };
-  var FIRST = ['iPhone','iPad','Samsung','OPPO / realme','vivo','Xiaomi','Huawei'];
+  var MIG = { iphone: { screen:'i_scr', battery:'i_bat', port:'i_port', camera:'i_cam', back:'i_back', body:'i_body_hq' }, ipad: { screen:'p_full', battery:'p_bat', port:'p_port', body:'p_body' }, airpods: {}, android: { screen:'a_scr', battery:'a_bat', body:'a_body' } };
+  var FIRST = ['iPhone','iPad','AirPods','Samsung','OPPO / realme','vivo','Xiaomi','Huawei'];
   var app = document.getElementById('app'), data = null, q = '';
 
-  function groupOf(b) { return b === 'iPhone' ? 'iphone' : b === 'iPad' ? 'ipad' : 'android'; }
+  function groupOf(b) { return b === 'iPhone' ? 'iphone' : b === 'iPad' ? 'ipad' : b === 'AirPods' ? 'airpods' : 'android'; }
   function normBrand(b, m) { return b === 'Apple' ? (/^ipad/i.test(m || '') ? 'iPad' : 'iPhone') : (b === 'OPPO' || /^realme$/i.test(b || '')) ? 'OPPO / realme' : b; }
   function normModel(b, m) { return /^samsung$/i.test(b || '') && m ? String(m).replace(/^Galaxy\s+/i, '').replace(/ \/ Galaxy /gi, ' / ') : /^realme$/i.test(b || '') && !/^realme/i.test(m || '') ? 'realme ' + m : m; }
   function baht(v) { var n = Number(v); return isNaN(n) ? String(v) : '฿' + Math.round(n).toLocaleString('en-US'); }
@@ -90,8 +91,9 @@ button{font:inherit;color:inherit;cursor:pointer}
     if (tel.length >= 9) { c.href = 'tel:' + tel; c.hidden = false; }
   }
   function brandList() {
-    return Object.keys(data.brands).sort(function (a, b) {
-      var x = FIRST.indexOf(a), y = FIRST.indexOf(b);
+    var bc = (data.config && data.config._brands) || {}, ord = (bc.order || []).length ? bc.order : FIRST, hid = bc.hidden || [];
+    return Object.keys(data.brands).filter(function (b) { return hid.indexOf(b) < 0; }).sort(function (a, b) {
+      var x = ord.indexOf(a), y = ord.indexOf(b);
       return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || a.localeCompare(b);
     });
   }
