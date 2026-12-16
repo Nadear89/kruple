@@ -44,7 +44,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .msg{padding:28px 16px;text-align:center;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px}
 .retry{margin-top:12px;padding:9px 18px;border:0;border-radius:8px;background:var(--pink);color:#fff}
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+/* opened inside the shop app's "ดูราคา" menu: use the whole width */
+html.embed .bar,html.embed main{max-width:none}
+html.embed main{padding:18px 22px 40px}
+html.embed .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+html.embed .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+html.embed .prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+html.embed .pr{border-top:0;padding:14px 16px;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
+html.embed .pr b{font-size:17px}
 </style>
+<script>try{if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add('embed')}catch(e){}</script>
 </head>
 <body>
 <header><div class="bar">
